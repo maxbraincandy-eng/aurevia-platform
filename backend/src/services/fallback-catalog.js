@@ -1,6 +1,11 @@
 import mongoose from 'mongoose';
 import { env } from '../config/env.js';
-import { seedArtists, seedArtworks } from '../data/seed-data.js';
+import {
+  seedArtists,
+  seedArtworks,
+  seedAuctions,
+  buildSeedAuction,
+} from '../data/seed-data.js';
 
 /**
  * Read-only in-memory catalog mirroring the API shape of the Mongo models.
@@ -19,6 +24,13 @@ const artworks = seedArtworks.map(({ artistSlug, ...artwork }, index) => ({
   id: `fallback-artwork-${index + 1}`,
   ...artwork,
   artist: artistBySlug.get(artistSlug) ?? null,
+}));
+
+const auctions = seedAuctions.map((seedAuction, index) => ({
+  id: `fallback-auction-${index + 1}`,
+  ...buildSeedAuction(seedAuction),
+  artwork:
+    artworks.find((artwork) => artwork.slug === seedAuction.artworkSlug) ?? null,
 }));
 
 export const isDatabaseConnected = () => mongoose.connection.readyState === 1;
@@ -49,5 +61,13 @@ export const fallbackCatalog = {
 
   getArtworkBySlug(slug) {
     return artworks.find((artwork) => artwork.slug === slug) ?? null;
+  },
+
+  listAuctions() {
+    return auctions;
+  },
+
+  getAuctionByArtworkSlug(slug) {
+    return auctions.find((auction) => auction.artworkSlug === slug) ?? null;
   },
 };

@@ -75,7 +75,7 @@ export default async function ArtworkPage({ params }: ArtworkPageProps) {
             {isAvailable ? (
               <EnquiryForm artworkSlug={artwork.slug} artworkTitle={artwork.title} />
             ) : artwork.status === 'auction' ? (
-              <Button href="/auctions">View Auction</Button>
+              <Button href={`/auctions/${artwork.slug}`}>View Auction</Button>
             ) : (
               <Button variant="outline" href="/discover">
                 Browse Available Works

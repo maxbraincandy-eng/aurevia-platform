@@ -21,3 +21,18 @@ export const STATUS_LABELS: Record<string, string> = {
   sold: 'Sold',
   auction: 'At Auction',
 };
+
+export const AUCTION_STATUS_LABELS: Record<string, string> = {
+  live: 'Live Now',
+  upcoming: 'Upcoming',
+  ended: 'Concluded',
+};
+
+export function formatDateTime(iso: string): string {
+  return new Intl.DateTimeFormat('en-US', {
+    dateStyle: 'long',
+    timeStyle: 'short',
+    timeZone: 'UTC',
+    hour12: false,
+  }).format(new Date(iso));
+}

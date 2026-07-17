@@ -88,6 +88,9 @@ a database connection is required.
 | POST   | `/api/v1/auth/login`      | Sign in → JWT                                          |
 | GET    | `/api/v1/auth/me`         | Current user (requires `Authorization: Bearer <jwt>`)  |
 | POST   | `/api/v1/enquiries`       | Acquisition/provenance enquiry for an artwork          |
+| GET    | `/api/v1/auctions`        | All auctions with computed status (live/upcoming/ended) |
+| GET    | `/api/v1/auctions/:slug`  | Auction for an artwork slug, with anonymized bid history |
+| POST   | `/api/v1/auctions/:slug/bids` | Place a bid (authenticated; enforces window + minimum) |
 
 ## Deployment (Railway)
 

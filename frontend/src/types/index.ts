@@ -55,3 +55,27 @@ export interface AuthResponse {
 }
 
 export type EnquirySubject = 'acquisition' | 'provenance';
+
+export type AuctionStatus = 'upcoming' | 'live' | 'ended';
+
+export interface PublicBid {
+  amount: number;
+  bidder: string;
+  at: string;
+}
+
+export interface Auction {
+  id: string;
+  artworkSlug: string;
+  artwork: Artwork | null;
+  startingBid: number;
+  minIncrement: number;
+  currency: string;
+  startsAt: string;
+  endsAt: string;
+  status: AuctionStatus;
+  currentBid: number | null;
+  nextMinimumBid: number;
+  bidCount: number;
+  bids: PublicBid[];
+}

@@ -1,5 +1,5 @@
 import { apiFetch, ApiClientError } from '@/lib/api';
-import type { Artist, ArtistProfile, Artwork, Paginated } from '@/types';
+import type { Artist, ArtistProfile, Artwork, Auction, Paginated } from '@/types';
 
 export interface ArtworkFilters {
   medium?: string;
@@ -58,6 +58,23 @@ export async function getArtists(): Promise<Artist[]> {
 export async function getArtistProfile(slug: string): Promise<ArtistProfile | null> {
   try {
     return await apiFetch<ArtistProfile>(`/artists/${encodeURIComponent(slug)}`);
+  } catch {
+    return null;
+  }
+}
+
+export async function getAuctions(): Promise<Auction[]> {
+  try {
+    const data = await apiFetch<{ items: Auction[]; total: number }>('/auctions');
+    return data.items;
+  } catch {
+    return [];
+  }
+}
+
+export async function getAuctionBySlug(slug: string): Promise<Auction | null> {
+  try {
+    return await apiFetch<Auction>(`/auctions/${encodeURIComponent(slug)}`);
   } catch {
     return null;
   }

@@ -61,6 +61,65 @@ export const seedArtists = [
   },
 ];
 
+/**
+ * Auction windows are expressed as hour offsets from "now" so both the seed
+ * script and the dev fallback produce a live demo: one auction in progress,
+ * one upcoming, one concluded.
+ */
+export const seedAuctions = [
+  {
+    artworkSlug: 'votive-ground',
+    startingBid: 15000,
+    minIncrement: 500,
+    currency: 'USD',
+    startsInHours: -12,
+    endsInHours: 48,
+    bids: [
+      { bidderKey: 'seed-collector-1', amount: 15000, hoursAgo: 10 },
+      { bidderKey: 'seed-collector-2', amount: 15500, hoursAgo: 6 },
+      { bidderKey: 'seed-collector-1', amount: 16500, hoursAgo: 2 },
+    ],
+  },
+  {
+    artworkSlug: 'stillness-ii',
+    startingBid: 12000,
+    minIncrement: 500,
+    currency: 'USD',
+    startsInHours: 72,
+    endsInHours: 168,
+    bids: [],
+  },
+  {
+    artworkSlug: 'offering-no-12',
+    startingBid: 4000,
+    minIncrement: 250,
+    currency: 'USD',
+    startsInHours: -240,
+    endsInHours: -192,
+    bids: [
+      { bidderKey: 'seed-collector-3', amount: 4000, hoursAgo: 220 },
+      { bidderKey: 'seed-collector-4', amount: 5200, hoursAgo: 210 },
+      { bidderKey: 'seed-collector-3', amount: 6100, hoursAgo: 196 },
+    ],
+  },
+];
+
+export const hoursFromNow = (hours) => new Date(Date.now() + hours * 3_600_000);
+
+export const buildSeedAuction = (seedAuction) => ({
+  artworkSlug: seedAuction.artworkSlug,
+  startingBid: seedAuction.startingBid,
+  minIncrement: seedAuction.minIncrement,
+  currency: seedAuction.currency,
+  startsAt: hoursFromNow(seedAuction.startsInHours),
+  endsAt: hoursFromNow(seedAuction.endsInHours),
+  bids: seedAuction.bids.map((bid) => ({
+    bidderKey: bid.bidderKey,
+    amount: bid.amount,
+    createdAt: hoursFromNow(-bid.hoursAgo),
+  })),
+});
+
 export const seedArtworks = [
   {
     title: 'Nocturne in Ochre',
