@@ -62,6 +62,29 @@ npm run dev
 
 Verify the API is alive: `GET http://localhost:5000/api/v1/health`
 
+### 3. Seed the collection (optional)
+
+With a MongoDB instance configured in `backend/.env`:
+
+```bash
+cd backend
+npm run seed
+```
+
+In development, if no database is reachable, the API automatically serves the
+curated seed catalog from memory so the gallery is never empty. In production
+a database connection is required.
+
+## API Reference (v1)
+
+| Method | Endpoint                  | Description                                            |
+|--------|---------------------------|--------------------------------------------------------|
+| GET    | `/api/v1/health`          | Service and database status                            |
+| GET    | `/api/v1/artworks`        | List artworks — filters: `medium`, `featured`, `artist` (slug), `status`, `page`, `limit` |
+| GET    | `/api/v1/artworks/:slug`  | Single artwork with artist                             |
+| GET    | `/api/v1/artists`         | List artists — filter: `featured`                      |
+| GET    | `/api/v1/artists/:slug`   | Artist profile with their works                        |
+
 ## Deployment (Railway)
 
 Each service is deployed as its own Railway service from this single repository:

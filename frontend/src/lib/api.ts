@@ -13,6 +13,7 @@ export class ApiClientError extends Error {
 /** Typed fetch wrapper for the AUREVIA API (`/api/v1`). */
 export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${API_URL}/api/v1${path}`, {
+    cache: 'no-store',
     headers: { 'Content-Type': 'application/json', ...init?.headers },
     ...init,
   });
