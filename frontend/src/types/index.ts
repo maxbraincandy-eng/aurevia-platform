@@ -39,3 +39,19 @@ export interface ArtistProfile {
   artist: Artist;
   artworks: Artwork[];
 }
+
+export type UserRole = 'collector' | 'artist';
+
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+  role: UserRole;
+}
+
+export interface AuthResponse {
+  user: User;
+  token: string;
+}
+
+export type EnquirySubject = 'acquisition' | 'provenance';

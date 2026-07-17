@@ -1,0 +1,15 @@
+import jwt from 'jsonwebtoken';
+import { env } from '../config/env.js';
+
+export const signToken = (user) =>
+  jwt.sign({ sub: String(user.id), role: user.role }, env.jwtSecret, {
+    expiresIn: env.jwtExpiresIn,
+  });
+
+export const verifyToken = (token) => {
+  try {
+    return jwt.verify(token, env.jwtSecret);
+  } catch {
+    return null;
+  }
+};

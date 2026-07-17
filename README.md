@@ -84,6 +84,10 @@ a database connection is required.
 | GET    | `/api/v1/artworks/:slug`  | Single artwork with artist                             |
 | GET    | `/api/v1/artists`         | List artists — filter: `featured`                      |
 | GET    | `/api/v1/artists/:slug`   | Artist profile with their works                        |
+| POST   | `/api/v1/auth/register`   | Create an account (`collector` or `artist`) → JWT      |
+| POST   | `/api/v1/auth/login`      | Sign in → JWT                                          |
+| GET    | `/api/v1/auth/me`         | Current user (requires `Authorization: Bearer <jwt>`)  |
+| POST   | `/api/v1/enquiries`       | Acquisition/provenance enquiry for an artwork          |
 
 ## Deployment (Railway)
 
@@ -104,6 +108,8 @@ Each service is deployed as its own Railway service from this single repository:
 | `MONGODB_URI` | MongoDB connection string            |
 | `NODE_ENV`    | `production`                         |
 | `CLIENT_URL`  | Public URL of the frontend (CORS)    |
+| `JWT_SECRET`  | Long random string for signing JWTs (required in production) |
+| `JWT_EXPIRES_IN` | Token lifetime, e.g. `7d` (optional) |
 
 **frontend**
 

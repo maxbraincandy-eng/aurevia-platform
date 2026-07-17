@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
+import { HeaderAuth } from './HeaderAuth';
 
 const navigation = [
   { label: 'Discover', href: '/discover' },
@@ -28,12 +29,15 @@ export function Header() {
           ))}
         </nav>
 
-        <Link
-          href="/sell"
-          className="border border-ivory/40 px-6 py-2.5 text-xs uppercase tracking-wide2 text-ivory transition-colors duration-300 hover:border-gold hover:text-gold"
-        >
-          Sell With Us
-        </Link>
+        <div className="flex items-center gap-8">
+          <HeaderAuth />
+          <Link
+            href="/sell"
+            className="border border-ivory/40 px-6 py-2.5 text-xs uppercase tracking-wide2 text-ivory transition-colors duration-300 hover:border-gold hover:text-gold"
+          >
+            Sell With Us
+          </Link>
+        </div>
       </Container>
     </header>
   );

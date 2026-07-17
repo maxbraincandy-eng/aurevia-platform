@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
+import { EnquiryForm } from '@/components/gallery/EnquiryForm';
 import { getArtworkBySlug } from '@/lib/catalog';
 import { formatDimensions, formatPrice, MEDIUM_LABELS, STATUS_LABELS } from '@/lib/format';
 
@@ -70,12 +71,9 @@ export default async function ArtworkPage({ params }: ArtworkPageProps) {
             </p>
           </div>
 
-          <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+          <div className="mt-10">
             {isAvailable ? (
-              <>
-                <Button>Enquire to Acquire</Button>
-                <Button variant="outline">Request Provenance</Button>
-              </>
+              <EnquiryForm artworkSlug={artwork.slug} artworkTitle={artwork.title} />
             ) : artwork.status === 'auction' ? (
               <Button href="/auctions">View Auction</Button>
             ) : (
